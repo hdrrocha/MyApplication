@@ -1,0 +1,89 @@
+[versions]
+agp = "9.0.1"
+# Kotlin é fornecido pelo Kotlin embutido do AGP 9 (KGP 2.2.10). Plugins do Compose,
+# KSP e Room precisam ficar casados com essa mesma linha.
+kotlin = "2.2.10"
+ksp = "2.2.10-2.0.2"
+
+# --- Compose Multiplatform (UI compartilhada) ---
+# VERIFIQUE no build: a versão do plugin org.jetbrains.compose deve ser compatível com
+# Kotlin 2.2.10. 1.8.x cobre essa linha; o Studio pode sugerir uma mais nova.
+composeMultiplatform = "1.8.2"
+
+# --- AndroidX multiplataforma (variantes JetBrains) ---
+lifecycle = "2.9.0"            # org.jetbrains.androidx.lifecycle
+navigationCompose = "2.9.0"   # org.jetbrains.androidx.navigation
+
+# --- Persistência ---
+room = "2.8.4"                 # Room KMP (>=2.7) + room-gradle-plugin
+sqlite = "2.6.1"              # androidx.sqlite bundled driver (VERIFIQUE a versão disponível)
+
+# --- DI ---
+koin = "4.0.2"               # io.insert-koin (multiplataforma)
+
+# --- Cloud (Fase 6, Android/iOS) ---
+gitliveFirebase = "2.1.0"    # dev.gitlive Firebase Kotlin SDK
+
+# --- Kotlinx ---
+coroutines = "1.10.1"
+datetime = "0.6.1"
+
+# --- Android app (módulo :app) ---
+coreKtx = "1.16.0"
+activityCompose = "1.10.1"
+androidxLifecycle = "2.9.0"   # androidx.lifecycle (lado Android puro)
+
+# --- Testes ---
+junit = "4.13.2"
+turbine = "1.2.0"
+androidxJunit = "1.2.1"
+espressoCore = "3.6.1"
+
+[libraries]
+# --- Kotlinx (commonMain) ---
+kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "coroutines" }
+kotlinx-datetime = { group = "org.jetbrains.kotlinx", name = "kotlinx-datetime", version.ref = "datetime" }
+
+# --- AndroidX multiplataforma (commonMain) ---
+androidx-lifecycle-viewmodel = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-viewmodel", version.ref = "lifecycle" }
+androidx-lifecycle-viewmodel-compose = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "lifecycle" }
+androidx-lifecycle-runtime-compose = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "lifecycle" }
+androidx-navigation-compose = { group = "org.jetbrains.androidx.navigation", name = "navigation-compose", version.ref = "navigationCompose" }
+
+# --- Room KMP (commonMain) ---
+androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
+androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
+androidx-sqlite-bundled = { group = "androidx.sqlite", name = "sqlite-bundled", version.ref = "sqlite" }
+
+# --- Koin ---
+koin-core = { group = "io.insert-koin", name = "koin-core", version.ref = "koin" }
+koin-android = { group = "io.insert-koin", name = "koin-android", version.ref = "koin" }
+koin-compose-viewmodel = { group = "io.insert-koin", name = "koin-compose-viewmodel", version.ref = "koin" }
+
+# --- Cloud (Fase 6) ---
+gitlive-firebase-firestore = { group = "dev.gitlive", name = "firebase-firestore", version.ref = "gitliveFirebase" }
+gitlive-firebase-auth = { group = "dev.gitlive", name = "firebase-auth", version.ref = "gitliveFirebase" }
+
+# --- Android app (:app) ---
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "androidxLifecycle" }
+
+# --- Testes ---
+kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutines" }
+turbine = { group = "app.cash.turbine", name = "turbine", version.ref = "turbine" }
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidxJunit" }
+androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+# Plugins do AGP/Kotlin que JÁ vêm no classpath do AGP 9 (Kotlin embutido) precisam ser
+# aplicados SEM versão, senão o Gradle recusa ("already on the classpath, unknown version").
+android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library" }
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+# Plugins externos (não embutidos): aplicar COM versão.
+compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "composeMultiplatform" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+room = { id = "androidx.room", version.ref = "room" }

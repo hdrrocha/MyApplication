@@ -1,0 +1,4 @@
+<resources>
+    <!-- Rótulo do launcher (manifest). As strings da UI ficam no Compose Resources do :shared. -->
+    <string name="app_name">KMP Task List Cloud</string>
+</resources>

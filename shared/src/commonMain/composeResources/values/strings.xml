@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">KMP Task List Cloud</string>
+    <string name="tasks_title">Minhas tarefas</string>
+    <string name="add_task">Adicionar tarefa</string>
+    <string name="empty_tasks">Nenhuma tarefa ainda.\nToque em + para criar a primeira.</string>
+    <string name="back">Voltar</string>
+    <string name="delete">Excluir</string>
+    <string name="task_deleted">Tarefa excluída</string>
+    <string name="undo">Desfazer</string>
+    <string name="title_hint">Título</string>
+    <string name="description_hint">Descrição</string>
+    <string name="new_task">Nova tarefa</string>
+    <string name="edit_task">Editar tarefa</string>
+</resources>

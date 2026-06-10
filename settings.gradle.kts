@@ -22,4 +22,7 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "My Application"
+rootProject.name = "KmpTaskListCloud"
+include(":app")
+include(":shared")
+include(":desktopApp")
